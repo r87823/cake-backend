@@ -1,0 +1,39 @@
+const axios = require("axios");
+const { ERP_URL, headers } = require("../config/erp.config");
+
+// إنشاء عميل
+const createCustomer = async (name, phone) => {
+  return axios.post(
+    `${ERP_URL}/api/resource/Customer`,
+    {
+      customer_name: name,
+      mobile_no: phone,
+    },
+    { headers }
+  );
+};
+        
+// إنشاء طلب
+const createOrder = async (order) => {
+  return axios.post(
+    `${ERP_URL}/api/resource/Sales Order`,
+    {
+      customer: order.name,
+      transaction_date: new Date().toISOString().split("T")[0],
+      items: [
+        {
+          item_name: order.cake,
+          qty: 1,
+          rate: 100,
+        },
+      ],
+      custom_notes: order.notes,
+    },
+    { headers }
+  );
+};
+
+module.exports = {
+  createCustomer,
+  createOrder,
+};
